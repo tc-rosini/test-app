@@ -18,4 +18,4 @@ tab1.scatter_chart(
     size="Scrap Cost",
     alt="col2 versus col1, sized by col3",
 )
-tab2.dataframe(df, columns=["Card Name", "Cost", "Barrier", "Scrap Cost"], use_container_width=True)
+tab2.dataframe(df["Card Name", "Cost", "Barrier", "Scrap Cost"], use_container_width=True)
