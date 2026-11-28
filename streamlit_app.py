@@ -17,8 +17,7 @@ selected_cats = st.segmented_control(
 
 # Tabs and filtered data
 tab_chart, tab_editor = st.tabs(["Chart", "Dataframe"])
-filtered_df = [st.session_state.data["affiliation"].isin(selected_cats)]
-st.session_state.data = st.data_editor(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
+st.session_state.data = [st.session_state.data["affiliation"].isin(selected_cats)]
 
 # Barchart in tab 1
 with tab_chart:
