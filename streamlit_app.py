@@ -1,15 +1,10 @@
 import streamlit as st
-from streamlit_gsheets import GSheetsConnection
+import pandas as pd
 
-# Establish connection
-conn = st.connection("gsheets", type=GSheetsConnection)
+@st.cache_data
+def load_data(filepath):
+    return pd.read_csv(filepath)
 
-# Read data (cached by default; use ttl to refresh periodically)
-df = conn.read(
-    worksheet="Obstacle Cards",
-    ttl="10m",  # Refresh data every 10 minutes
-)
-
-#st.dataframe(df)
-
-st.title("🎈 My new app")
+st.title("Hubwordl: Aidalon Obstacles") 
+df = load_data("data/obstacles.csv")
+st.dataframe(df, use_container_width=True)
