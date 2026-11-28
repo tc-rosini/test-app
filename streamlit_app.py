@@ -27,4 +27,4 @@ tab1.bar_chart(
     height="stretch",
 )
 #Dataframe in tab two
-tab2.dataframe(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
+tab2.data_editor(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
