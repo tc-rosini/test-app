@@ -1,5 +1,2 @@
 streamlit
-joblib
-numpy
 st-gsheets-connection
-streamlit_gsheets
