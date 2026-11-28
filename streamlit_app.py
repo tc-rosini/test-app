@@ -8,7 +8,7 @@ def load_data(filepath):
 st.title("Hubworld: Aidalon Obstacles") 
 
 #Grab and filter date
-df = load_data("data/obstacles.csv")
+df = load_data("data/obstacles.csv")[["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier", "pip", "affiliation"]]
 selected_cats = st.segmented_control(
     "affiliations", options=df["affiliation"].unique(), default=df["affiliation"].unique(), selection_mode="multi"
 )
@@ -17,7 +17,7 @@ selected_cats = st.segmented_control(
 filtered_df = df[df["affiliation"].isin(selected_cats)]
 
 #Dataframe 
-filtered_df = st.data_editor(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
+filtered_df = st.data_editor(filtered_df)
 
 # Barchart in tab 1
 st.bar_chart(
