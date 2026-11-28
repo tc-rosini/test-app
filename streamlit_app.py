@@ -10,11 +10,16 @@ tab1, tab2 = st.tabs(["Chart", "Dataframe"])
 
 df = load_data("data/obstacles.csv")
 
+selected_cats = st.multiselect(
+    "Categories", options=df["affiliation"].unique(), default=df["affiliation"].unique()
+)
+filtered_df = df[df["affiliation"].isin(selected_cats)]
+
 tab1.bar_chart(
-    df,
+    filtered_df,
     x="Card Name",
     y=["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"],
     color=["#D28B3F", "#8D5C0F", "#04E9A4", "#E9D4E6", "#8E589C", "#F56404", "#D73825"],
     sort=False,
 )
-tab2.dataframe(df[["Card Name", "Cost", "Barrier", "Scrap Cost"]], use_container_width=True)
+tab2.dataframe(filtered_df[["Card Name", "Cost", "Barrier", "Scrap Cost"]], use_container_width=True)
