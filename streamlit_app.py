@@ -1,6 +1,6 @@
 import streamlit as st
+from streamlit-gsheet import GSheetsConnection
 
-"""
 # Establish connection
 conn = st.connection("gsheets", type=GSheetsConnection)
 
@@ -10,6 +10,6 @@ df = conn.read(
     ttl="10m",  # Refresh data every 10 minutes
 )
 
-#st.dataframe(df)"""
+#st.dataframe(df)
 
 st.title("🎈 My new app")
