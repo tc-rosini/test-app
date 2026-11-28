@@ -6,13 +6,15 @@ def load_data(filepath):
     return pd.read_csv(filepath)
 
 st.title("Hubworld: Aidalon Obstacles") 
+df = load_data("data/obstacles.csv")
+selected_cats = st.multiselect(
+    "affiliations", options=df["affiliation"].unique(), default=df["affiliation"].unique()
+)
 tab1, tab2 = st.tabs(["Chart", "Dataframe"])
 
-df = load_data("data/obstacles.csv")
 
-selected_cats = st.multiselect(
-    "Categories", options=df["affiliation"].unique(), default=df["affiliation"].unique()
-)
+
+
 filtered_df = df[df["affiliation"].isin(selected_cats)]
 
 tab1.bar_chart(
