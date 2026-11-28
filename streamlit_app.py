@@ -12,12 +12,12 @@ df = load_data("data/obstacles.csv")
 df = df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier", "pip", "affiliation"]]
 
 #SideBar
+st.sidebar.header("Filters")
 st.sidebar.selected_cats = st.segmented_control(
     "affiliations", options=df["affiliation"].unique(), default=df["affiliation"].unique(), selection_mode="multi"
 )
 # Tabs and filtered data
 filtered_df = df[df["affiliation"].isin(st.sidebar.selected_cats)]
-
 
 #Dataframe 
 filtered_df = st.data_editor(filtered_df)
