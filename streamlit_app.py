@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-from utils import charts, data
 
 @st.cache_data
 def load_data(filepath):
