@@ -10,7 +10,7 @@ tab1, tab2 = st.tabs(["Chart", "Dataframe"])
 
 df = load_data("data/obstacles.csv")
 
-sc = st.scatter_chart(
+tab1.scatter_chart(
     df,
     x="Cost",
     y="Barrier",
@@ -18,7 +18,4 @@ sc = st.scatter_chart(
     size="Scrap Cost",
     alt="col2 versus col1, sized by col3",
 )
-
-
-tab1.scatter_chart(sc)
 tab2.dataframe(df, use_container_width=True)
