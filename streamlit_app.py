@@ -13,8 +13,8 @@ df = load_data("data/obstacles.csv")
 tab1.bar_chart(
     df,
     x="Card Name",
-    y=["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Barrier", "Confront Value"],
-    color=["#D28B3F", "#8D5C0F", "#04E9A4", "#E9D4E6", "#8E589C", "#D73825", "#F56404"],
+    y=["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"],
+    color=["#D28B3F", "#8D5C0F", "#04E9A4", "#E9D4E6", "#8E589C", "#F56404", "#D73825"],
     sort=False,
 )
 tab2.dataframe(df[["Card Name", "Cost", "Barrier", "Scrap Cost"]], use_container_width=True)
