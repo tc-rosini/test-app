@@ -12,10 +12,10 @@ df = load_data("data/obstacles.csv")
 
 sc = st.scatter_chart(
     df,
-    x="cost",
-    y="barrier",
-    color="unique",
-    size="scrap cost",
+    x="Cost",
+    y="Barrier",
+    color="Unique",
+    size="Scrap Cost",
     alt="col2 versus col1, sized by col3",
 )
 
