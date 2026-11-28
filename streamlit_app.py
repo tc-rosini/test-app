@@ -16,10 +16,11 @@ selected_cats = st.segmented_control(
 # Tabs and filtered data
 tab1, tab2 = st.tabs(["Chart", "Dataframe"])
 filtered_df = df[df["affiliation"].isin(selected_cats)]
+edited_df = st.data_editor(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
 
 # Barchart in tab 1
 tab1.bar_chart(
-    filtered_df,
+    edited_df,
     x="Card Name",
     y=["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"],
     color=["#D28B3F", "#8D5C0F", "#04E9A4", "#E9D4E6", "#8E589C", "#F56404", "#D73825"],
@@ -27,4 +28,4 @@ tab1.bar_chart(
     height="stretch",
 )
 #Dataframe in tab two
-tab2.data_editor(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
+tab2.data_editor(edited_df)
