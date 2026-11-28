@@ -13,11 +13,11 @@ df = df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scr
 
 #SideBar
 st.sidebar.header("Filters")
-st.sidebar.selected_cats = st.segmented_control(
+selected_cats = st.sidebar.segmented_control(
     "affiliations", options=df["affiliation"].unique(), default=df["affiliation"].unique(), selection_mode="multi"
 )
 # Tabs and filtered data
-filtered_df = df[df["affiliation"].isin(st.sidebar.selected_cats)]
+filtered_df = df[df["affiliation"].isin(selected_cats)]
 
 #Dataframe 
 filtered_df = st.data_editor(filtered_df)
