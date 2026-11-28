@@ -1,2 +1,2 @@
-streamlit
+https://core-previews.s3-us-west-2.amazonaws.com/pr-17980/streamlit-1.67.0-py3-none-any.whl
 pandas
