@@ -33,4 +33,5 @@ st.bar_chart(
     color=["#D28B3F", "#8D5C0F", "#04E9A4", "#E9D4E6", "#8E589C", "#F56404", "#D73825"],
     sort="pip",
     height="stretch",
+    width="stretch",
 )
