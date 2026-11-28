@@ -14,11 +14,10 @@ selected_cats = st.segmented_control(
 )
 
 # Tabs and filtered data
-tab1, tab2 = st.tabs(["Chart", "Dataframe"])
 filtered_df = df[df["affiliation"].isin(selected_cats)]
 
 # Barchart in tab 1
-tab1.bar_chart(
+st.bar_chart(
     filtered_df,
     x="Card Name",
     y=["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"],
@@ -27,4 +26,4 @@ tab1.bar_chart(
     height="stretch",
 )
 #Dataframe in tab two
-tab2.dataframe(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
+st.dataframe(filtered_df[["Card Name", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"]], use_container_width=True)
