@@ -9,10 +9,9 @@ st.title("Hubworld: Aidalon Obstacles")
 
 #Grab and filter date
 df = load_data("data/obstacles.csv")
-df = df[["Card Name", "Image URL", Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier", "pip", "affiliation"]]
+df = df[["Card Name", "Image URL", "Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier", "pip", "affiliation"]]
 
-selected_cats = st.segmented_control(
-    "affiliations", options=df["affiliation"].unique(), default=df["affiliation"].unique(), selection_mode="multi"
+selected_cats = st.segmented_control("affiliations", options=df["affiliation"].unique(), default=df["affiliation"].unique(), selection_mode="multi"
 
 # Tabs and filtered data
 filtered_df = df[df["affiliation"].isin(selected_cats)]
