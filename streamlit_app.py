@@ -32,5 +32,5 @@ st.bar_chart(
     y=["Cost", "Stage Cost", "Refund Value", "Cipher Value", "Scrap Cost", "Confront Value", "Barrier"],
     color=["#D28B3F", "#8D5C0F", "#04E9A4", "#E9D4E6", "#8E589C", "#F56404", "#D73825"],
     sort="pip",
-    height="600px",
+    height=600,
 )
