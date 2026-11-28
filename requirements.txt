@@ -1,4 +1,5 @@
 streamlit
 joblib
 numpy
-st-gsheets-connection
+streamlit-gsheets
+GSheetsConnection
