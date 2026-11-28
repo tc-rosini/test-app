@@ -1,5 +1,5 @@
 import streamlit as st
-from streamlit-gsheet import GSheetsConnection
+from streamlit_gsheets import GSheetsConnection
 
 # Establish connection
 conn = st.connection("gsheets", type=GSheetsConnection)
