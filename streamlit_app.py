@@ -17,7 +17,13 @@ selected_cats = st.segmented_control("affiliations", options=df["affiliation"].u
 filtered_df = df[df["affiliation"].isin(selected_cats)]
 
 #Dataframe 
-filtered_df = st.data_editor(filtered_df)
+filtered_df = st.data_editor(
+        filtered_df,
+        column_config={
+            "Image URL": st.column_config.ImageColumn(
+            "Preview Image", help="card preview"
+            )
+        })
 
 # Barchart in tab 1
 st.bar_chart(
